@@ -1,7 +1,4 @@
-import {
-  EC2Client,
-  DescribeInstancesCommand /*, StartInstancesCommand*/,
-} from "@aws-sdk/client-ec2"
+import { EC2Client, DescribeInstancesCommand, StartInstancesCommand } from "@aws-sdk/client-ec2"
 import { env } from "cloudflare:workers"
 
 const client = new EC2Client({
@@ -28,24 +25,24 @@ export async function getInstanceStatus(instanceId: string) {
 }
 
 export async function startInstanceStatus(instanceId: string) {
-  // const startCmd = new StartInstancesCommand({
-  //   InstanceIds: [instanceId],
-  // })
-  // const startRes = await client.send(startCmd)
-  // const instance = startRes.StartingInstances?.[0]
-  // if (!instance?.CurrentState?.Name || !instance?.PreviousState?.Name || !instance?.InstanceId) {
-  //   throw new Error("Failed to retrieve instance state")
-  // }
-  // return {
-  //   instanceId: instance.InstanceId,
-  //   currentState: instance.CurrentState.Name,
-  //   previousState: instance.PreviousState.Name,
-  // }
-
-  // temporary returns placeholder
-  return {
-    instanceId,
-    currentState: "pending",
-    previousState: "stopped",
+  const startCmd = new StartInstancesCommand({
+    InstanceIds: [instanceId],
+  })
+  const startRes = await client.send(startCmd)
+  const instance = startRes.StartingInstances?.[0]
+  if (!instance?.CurrentState?.Name || !instance?.PreviousState?.Name || !instance?.InstanceId) {
+    throw new Error("Failed to retrieve instance state")
   }
+  return {
+    instanceId: instance.InstanceId,
+    currentState: instance.CurrentState.Name,
+    previousState: instance.PreviousState.Name,
+  }
+
+  // // temporary returns placeholder
+  // return {
+  //   instanceId,
+  //   currentState: "pending",
+  //   previousState: "stopped",
+  // }
 }
