@@ -24,7 +24,7 @@ export default defineConfig({
     triggers: [
       {
         type: "scheduled",
-        schedule: "0 0 * * 1-5", // 平日朝9:00(JST)
+        schedule: "0 0 * * 2-6", // 平日朝9:00(JST)
       },
     ],
     cache: {
